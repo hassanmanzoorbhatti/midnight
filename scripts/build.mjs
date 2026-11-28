@@ -83,7 +83,9 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <meta property="og:locale" content="en_GB">
 ${og ? `<meta property="og:image" content="${SITE.url}${og}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
-${find('logo/logo') ? `<link rel="icon" href="${find('logo/logo')}">` : ''}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
@@ -95,7 +97,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 const logoHtml = () => {
   const src = find('logo/logo');
   return `<a class="logo" href="/" aria-label="${esc(SITE.name)} home">${
-    src ? `<img src="${src}" alt="${esc(SITE.name)}" width="190" height="64">` : `<span class="logo-text">Midnight Gray<small>Wholesale</small></span>`
+    src ? `<img src="${src}" alt="${esc(SITE.name)}" width="197" height="68">` : `<span class="logo-text">Midnight Gray<small>Wholesale</small></span>`
   }</a>`;
 };
 const searchForm = () => `<form class="search" role="search" action="/trade-access" method="get"><label class="sr-only" for="q">Search our product range</label><input id="q" type="search" placeholder="Search Our Product Range"><button type="submit" aria-label="Search">${I.search}</button></form>`;
@@ -133,7 +135,7 @@ function footer() {
     <div class="fgrid">
       <div><h3>Customer Service</h3><ul><li><a href="/delivery">Delivery</a></li><li><a href="/returns-policy">Returns Policy</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact Us</a></li><li><a href="/faq">FAQ</a></li></ul></div>
       <div><h3>Website</h3><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li><li><a href="/cookie-policy">Cookie Policy</a></li><li><a href="/accessibility">Accessibility</a></li><li><a href="/site-map">Site Map</a></li></ul></div>
-      <div><h3>Quick Links</h3><ul><li><a href="/trade-access?tab=register">Trade Account</a></li><li><a href="/how-to-register">How to Register</a></li><li><a href="/categories">Our Categories</a></li><li><a href="/#brands">Our Brands</a></li><li><a href="/contact">Find Us</a></li></ul></div>
+      <div><h3>Quick Links</h3><ul><li><a href="/trade-access?tab=register">Trade Account</a></li><li><a href="/how-to-register">How to Register</a></li><li><a href="/categories">Our Categories</a></li><li><a href="/our-brands">Our Brands</a></li><li><a href="/contact">Find Us</a></li></ul></div>
       <div><h3>Contact Us</h3>
         <div class="contact-line">${I.pin}<address style="font-style:normal">${esc(SITE.name)}<br>${esc(SITE.street)}<br>${esc(SITE.town)} | ${esc(SITE.postcode)}</address></div>
         <p>Phone : <a href="tel:${SITE.phoneTel}">${SITE.phone}</a><br>Email : <a href="mailto:${SITE.email}">${SITE.email}</a></p>
@@ -261,7 +263,7 @@ ${CATS.map((c) => `<a class="tile" href="${catLink(c)}">${pic('tiles/' + c.slug,
 </div>
 
 ${brandFiles.length ? `<section class="brands" id="brands" aria-label="Our brands"><div class="container">
-<h2 class="band-title">Our Brands</h2>
+<h2 class="band-title"><a href="/our-brands" style="color:inherit;text-decoration:none">Our Brands</a></h2>
 <div class="carousel" data-carousel><button class="arrow prev" type="button" aria-label="Previous brands">${I.chevL}</button>
 <div class="track">${brandFiles.map((f) => `<div class="bitem"><img src="/images/brands/${f}" alt="${esc(f.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '))}" width="160" height="60" loading="lazy"></div>`).join('')}</div>
 <button class="arrow next" type="button" aria-label="Next brands">${I.chevR}</button></div></div></section>` : ''}
@@ -432,6 +434,16 @@ inner('Cookie Policy', '/cookie-policy', `Cookie Policy | ${SITE.name}`,
 <h2>Managing cookies</h2><p>You can block or delete cookies in your browser settings. Blocking essential storage may mean the cookie notice appears again.</p>
 <h2>Contact</h2><p><a href="mailto:${SITE.email}">${SITE.email}</a></p>`, []);
 
+/* ---------- OUR BRANDS ---------- */
+const BRANDS = ['Bosch','Stanley','Dulux','Ronseal','Hozelock','Karcher','Draper','Philips','Osram','Duracell','WD-40','Dettol'];
+const brandSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+inner('Our Brands', '/our-brands', `Our Brands | ${SITE.name}`,
+  `Brands supplied by ${SITE.name} to trade customers across building materials, plumbing, home and garden, lighting, health and beauty, catering and automotive.`,
+  `<p>We supply trade customers with well-known brands across our seven categories. Register for a trade account to see the full range and trade pricing.</p>
+<div class="brand-grid">${BRANDS.map((n) => { const f = find('brands/' + brandSlug(n)); return `<div class="brand-card">${f ? `<img src="${f}" alt="${esc(n)}" width="200" height="90" loading="lazy">` : `<span class="brand-name">${esc(n)}</span>`}</div>`; }).join('')}</div>
+<p class="center"><a class="btn btn-green" href="/trade-access?tab=register">Register for a Trade Account</a> <a class="btn btn-dark" href="/categories">View categories</a></p>
+<p style="font-size:13px;color:#666">All brand names and logos are the property of their respective owners. Availability varies.</p>`);
+
 /* ---------- CATEGORIES ---------- */
 inner('Our Categories', '/categories', `Wholesale Categories | ${SITE.name}`,
   `Browse the seven wholesale categories supplied by ${SITE.name} in ${SITE.town}: ${CATS.map((c) => c.name).join(', ')}.`,
@@ -473,7 +485,7 @@ inner('Accessibility Statement', '/accessibility', `Accessibility Statement | ${
 /* ---------- SITE MAP ---------- */
 inner('Site Map', '/site-map', `Site Map | ${SITE.name}`, `All pages on the ${SITE.name} website.`,
   `<div class="sitemap-list"><h2 style="margin-top:0">Main pages</h2><ul>
-<li><a href="/">Home</a></li><li><a href="/trade-access">Trade Account Login &amp; Registration</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact Us</a></li><li><a href="/how-to-register">How to Register</a></li><li><a href="/categories">Our Categories</a></li><li><a href="/delivery">Delivery</a></li><li><a href="/returns-policy">Returns Policy</a></li><li><a href="/faq">FAQ</a></li></ul>
+<li><a href="/">Home</a></li><li><a href="/trade-access">Trade Account Login &amp; Registration</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact Us</a></li><li><a href="/how-to-register">How to Register</a></li><li><a href="/categories">Our Categories</a></li><li><a href="/our-brands">Our Brands</a></li><li><a href="/delivery">Delivery</a></li><li><a href="/returns-policy">Returns Policy</a></li><li><a href="/faq">FAQ</a></li></ul>
 <h2>Categories</h2><ul>${CATS.map((c) => `<li><a href="${catLink(c)}">${esc(c.name)}</a></li>`).join('')}</ul>
 <h2>Legal</h2><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li><li><a href="/cookie-policy">Cookie Policy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>`, []);
 
