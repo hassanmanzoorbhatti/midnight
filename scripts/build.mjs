@@ -83,9 +83,9 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <meta property="og:locale" content="en_GB">
 ${og ? `<meta property="og:image" content="${SITE.url}${og}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
@@ -97,7 +97,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 const logoHtml = () => {
   const src = find('logo/logo');
   return `<a class="logo" href="/" aria-label="${esc(SITE.name)} home">${
-    src ? `<img src="${src}" alt="${esc(SITE.name)}" width="197" height="68">` : `<span class="logo-text">Midnight Gray<small>Wholesale</small></span>`
+    src ? `<img src="${src}?v=3" alt="${esc(SITE.name)}" width="197" height="68">` : `<span class="logo-text">Midnight Gray<small>Wholesale</small></span>`
   }</a>`;
 };
 const searchForm = () => `<form class="search" role="search" action="/trade-access" method="get"><label class="sr-only" for="q">Search our product range</label><input id="q" type="search" placeholder="Search Our Product Range"><button type="submit" aria-label="Search">${I.search}</button></form>`;
