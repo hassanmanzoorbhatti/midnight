@@ -29,7 +29,7 @@ const CATS = [
   { name: 'Plumbing', slug: 'plumbing', desc: 'Plumbing supplies and fittings for plumbers, installers and trade counters.', product: 'plumbing' },
   { name: 'Home & Garden', slug: 'home-and-garden', desc: 'Household and garden products for retailers, traders and landscapers.', product: 'home-garden' },
   { name: 'Lighting & Electrical', slug: 'lighting-and-electrical', desc: 'Lighting and electrical accessories for electricians, contractors and retailers.', product: 'lighting-electrical' },
-  { name: 'Health & Beauty', slug: 'health-and-beauty', desc: 'Health and beauty lines for retailers, salons and online sellers.', product: null },
+  { name: 'Food & Beverages', slug: 'food-and-beverages', desc: 'Food and drink lines for retailers, cafes, caterers and convenience stores.', product: null },
   { name: 'Catering Equipment', slug: 'catering-equipment', desc: 'Catering equipment and kitchen supplies for restaurants, takeaways and caterers.', product: 'catering' },
   { name: 'Automotive', slug: 'automotive', desc: 'Automotive accessories and workshop supplies for garages and motor traders.', product: 'automotive' },
 ];
@@ -224,7 +224,7 @@ const homeLd = [
 
 add('/', {
   title: `Trade Wholesale Supplier Oldbury | ${SITE.name}`,
-  desc: `Trade wholesale supplier in Oldbury, West Midlands. Building materials, plumbing, home & garden, lighting & electrical, health & beauty, catering equipment and automotive. Register for a trade account.`,
+  desc: `Trade wholesale supplier in Oldbury, West Midlands. Building materials, plumbing, home & garden, lighting & electrical, food & beverages, catering equipment and automotive. Register for a trade account.`,
   ld: homeLd,
 }, `<div class="container">
 <h1 class="sr-only">${esc(SITE.name)} | Trade Wholesale Supplier in ${SITE.town}, West Midlands</h1>
@@ -438,7 +438,7 @@ inner('Cookie Policy', '/cookie-policy', `Cookie Policy | ${SITE.name}`,
 const BRANDS = ['Bosch','Stanley','Dulux','Ronseal','Hozelock','Karcher','Draper','Philips','Osram','Duracell','WD-40','Dettol'];
 const brandSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 inner('Our Brands', '/our-brands', `Our Brands | ${SITE.name}`,
-  `Brands supplied by ${SITE.name} to trade customers across building materials, plumbing, home and garden, lighting, health and beauty, catering and automotive.`,
+  `Brands supplied by ${SITE.name} to trade customers across building materials, plumbing, home and garden, lighting, food and beverages, catering and automotive.`,
   `<p>We supply trade customers with well-known brands across our seven categories. Register for a trade account to see the full range and trade pricing.</p>
 <div class="brand-grid">${BRANDS.map((n) => { const f = find('brands/' + brandSlug(n)); return `<div class="brand-card">${f ? `<img src="${f}" alt="${esc(n)}" width="200" height="90" loading="lazy">` : `<span class="brand-name">${esc(n)}</span>`}</div>`; }).join('')}</div>
 <p class="center"><a class="btn btn-green" href="/trade-access?tab=register">Register for a Trade Account</a> <a class="btn btn-dark" href="/categories">View categories</a></p>
